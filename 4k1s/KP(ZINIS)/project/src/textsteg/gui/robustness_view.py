@@ -178,7 +178,9 @@ class RobustnessTab(QWidget):
         settings_layout.addWidget(source)
 
         map_box = QGroupBox("Карта битов первого кадра")
-        map_layout = QVBoxLayout(map_box)
+        map_contents = QWidget()
+        map_layout = QVBoxLayout(map_contents)
+        map_layout.setContentsMargins(0, 0, 0, 0)
         map_layout.addWidget(
             QLabel(f"{FRAME_PAYLOAD_BITS} бит · слева номер первого бита строки")
         )
@@ -192,6 +194,7 @@ class RobustnessTab(QWidget):
         map_layout.addWidget(legend)
         map_layout.addWidget(self.positions_label)
         map_layout.addStretch()
+        QVBoxLayout(map_box).addWidget(theme.scroll_panel(map_contents))
 
         results_box = QGroupBox("Сравнение глубин")
         results_layout = QVBoxLayout(results_box)

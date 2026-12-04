@@ -75,8 +75,11 @@ class ExtractView(QWidget):
         head = self.steps_table.horizontalHeader()
         head.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
         head.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        head.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
-        self.steps_table.verticalHeader().setDefaultSectionSize(20)
+        head.setSectionResizeMode(2, QHeaderView.ResizeMode.Interactive)
+        head.resizeSection(2, head.sectionSizeHint(2))
+        self.steps_table.verticalHeader().setDefaultSectionSize(
+            self.steps_table.fontMetrics().height() + 8
+        )
         self.steps_table.itemSelectionChanged.connect(self._show_stage)
 
         self.detail_label = QLabel(
@@ -105,7 +108,9 @@ class ExtractView(QWidget):
         self.map_table.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
         )
-        self.map_table.verticalHeader().setDefaultSectionSize(18)
+        self.map_table.verticalHeader().setDefaultSectionSize(
+            self.map_table.verticalHeader().fontMetrics().height() + 8
+        )
         self.map_table.verticalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Fixed
         )
@@ -143,12 +148,15 @@ class ExtractView(QWidget):
         data_layout.addWidget(self.legend_label)
 
         map_box = QGroupBox("Карта кодовых слов")
-        map_layout = QVBoxLayout(map_box)
+        map_contents = QWidget()
+        map_layout = QVBoxLayout(map_contents)
+        map_layout.setContentsMargins(0, 0, 0, 0)
         map_layout.addWidget(self.map_table)
         map_layout.addWidget(self.map_legend)
         map_layout.addWidget(self.map_summary)
         map_layout.addWidget(self.map_detail)
         map_layout.addStretch()
+        QVBoxLayout(map_box).addWidget(theme.scroll_panel(map_contents))
 
         splitter = QSplitter(Qt.Orientation.Horizontal)
         splitter.addWidget(steps_box)
@@ -185,6 +193,7 @@ class ExtractView(QWidget):
             )
             for column, value in enumerate(values):
                 item = QTableWidgetItem(value)
+                item.setToolTip(value)
                 if not stage.reached:
                     item.setForeground(QColor(theme.MUTED))
                 self.steps_table.setItem(row, column, item)

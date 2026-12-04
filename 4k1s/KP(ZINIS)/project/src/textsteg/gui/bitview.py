@@ -15,6 +15,7 @@ from __future__ import annotations
 from html import escape
 
 from PySide6.QtGui import QFont
+from PySide6.QtWidgets import QApplication
 
 from ..core.bits import Bits
 from ..trace import Span, Stage
@@ -53,9 +54,9 @@ FOCUS_KINDS = frozenset({"fixed", "erased", "lost"})
 
 
 def monospace() -> QFont:
-    font = QFont("Consolas")
+    font = QApplication.font()
+    font.setFamily("Consolas")
     font.setStyleHint(QFont.StyleHint.Monospace)
-    font.setPointSize(10)
     return font
 
 

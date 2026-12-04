@@ -20,7 +20,10 @@
 from __future__ import annotations
 
 from PySide6.QtGui import QColor, QPalette
-from PySide6.QtWidgets import QApplication
+from PySide6.QtWidgets import QApplication, QFrame, QScrollArea, QWidget
+
+#: Минимальный размер шрифта интерфейса в пунктах.
+MIN_FONT_SIZE = 12
 
 #: Фоны: от самого тёмного к приподнятому.
 BG = "#14181b"
@@ -226,6 +229,17 @@ QToolTip {{
 """
 
 
+def scroll_panel(contents: QWidget) -> QScrollArea:
+    """Оставляет длинные пояснения доступными при увеличенном шрифте."""
+    area = QScrollArea()
+    area.setFrameShape(QFrame.Shape.NoFrame)
+    area.setWidgetResizable(True)
+    area.setWidget(contents)
+    area.viewport().setAutoFillBackground(False)
+    contents.setAutoFillBackground(False)
+    return area
+
+
 def apply(app: QApplication) -> None:
     """Накладывает оформление на приложение.
 
@@ -235,6 +249,10 @@ def apply(app: QApplication) -> None:
     потому, что он честно берёт цвета из палитры на любой системе.
     """
     app.setStyle("Fusion")
+    font = app.font()
+    if font.pointSizeF() < MIN_FONT_SIZE:
+        font.setPointSize(MIN_FONT_SIZE)
+        app.setFont(font)
 
     palette = QPalette()
     palette.setColor(QPalette.ColorRole.Window, QColor(BG))

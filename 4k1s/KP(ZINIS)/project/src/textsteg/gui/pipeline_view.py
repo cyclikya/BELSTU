@@ -61,7 +61,8 @@ class PipelineView(QWidget):
         head = self.steps_table.horizontalHeader()
         head.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
         head.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        head.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        head.setSectionResizeMode(2, QHeaderView.ResizeMode.Interactive)
+        head.resizeSection(2, head.sectionSizeHint(2))
         self.steps_table.itemSelectionChanged.connect(self._show_stage)
 
         self.detail_label = QLabel(
@@ -92,7 +93,9 @@ class PipelineView(QWidget):
         self.matrix_table.horizontalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Stretch
         )
-        self.matrix_table.verticalHeader().setDefaultSectionSize(20)
+        self.matrix_table.verticalHeader().setDefaultSectionSize(
+            self.matrix_table.fontMetrics().height() + 8
+        )
         self.matrix_table.verticalHeader().setSectionResizeMode(
             QHeaderView.ResizeMode.Fixed
         )
@@ -114,7 +117,9 @@ class PipelineView(QWidget):
         bits_layout.addWidget(self.legend_label)
 
         matrix_box = QGroupBox("Матрица перемежителя")
-        matrix_layout = QVBoxLayout(matrix_box)
+        matrix_contents = QWidget()
+        matrix_layout = QVBoxLayout(matrix_contents)
+        matrix_layout.setContentsMargins(0, 0, 0, 0)
         controls = QHBoxLayout()
         controls.addWidget(QLabel("Подсветить:"))
         controls.addWidget(self.word_spin)
@@ -122,6 +127,7 @@ class PipelineView(QWidget):
         matrix_layout.addLayout(controls)
         matrix_layout.addWidget(self.matrix_table, stretch=1)
         matrix_layout.addWidget(self.matrix_label)
+        QVBoxLayout(matrix_box).addWidget(theme.scroll_panel(matrix_contents))
 
         splitter = QSplitter(Qt.Orientation.Horizontal)
         splitter.addWidget(steps_box)
@@ -149,7 +155,9 @@ class PipelineView(QWidget):
                 f"{stage.size_in} → {stage.size_out}",
             )
             for column, value in enumerate(values):
-                self.steps_table.setItem(row, column, QTableWidgetItem(value))
+                item = QTableWidgetItem(value)
+                item.setToolTip(value)
+                self.steps_table.setItem(row, column, item)
         self.steps_table.selectRow(0)
 
         self.word_spin.blockSignals(True)

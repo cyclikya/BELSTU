@@ -21,7 +21,6 @@ import sys
 from pathlib import Path
 
 from PySide6.QtCore import Qt
-from PySide6.QtGui import QFont
 from PySide6.QtWidgets import (
     QApplication,
     QCheckBox,
@@ -53,6 +52,7 @@ from ..embedding.zerowidth import WJ, ZWJ, ZWNJ, ZWSP
 from ..errors import TextStegError
 from ..trace import plural, trace_embed, trace_extract
 from . import theme
+from .bitview import monospace
 from .extract_view import ExtractView
 from .pipeline_view import PipelineView
 from .robustness_view import RobustnessTab
@@ -131,14 +131,6 @@ def write_text_file(parent: QWidget, title: str, text: str) -> None:
         f"{path}\n\nКодировка UTF-8: она обязательна, иначе служебные "
         "символы будут утрачены вместе со скрытым сообщением.",
     )
-
-
-def monospace() -> QFont:
-    """Моноширинный шрифт для полей с текстом и битовыми данными."""
-    font = QFont("Consolas")
-    font.setStyleHint(QFont.StyleHint.Monospace)
-    font.setPointSize(10)
-    return font
 
 
 def percent(value: float) -> str:
@@ -610,9 +602,9 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(tabs)
 
         self.statusBar().showMessage(
-            "Метод: символы нулевой ширины, 2 бита на позицию   •   "
-            "код: расширенный Хэмминга (8,4), d_min = 4, SEC-DED   •   "
-            "перемежитель: блочный, кадр 32 кодовых слова"
+            "Символы нулевой ширины: 2 бита на позицию  •  "
+            "Хэмминг (8,4), d_min = 4, SEC-DED  •  "
+            "Блочное перемежение, кадр 32 слова"
         )
 
 
