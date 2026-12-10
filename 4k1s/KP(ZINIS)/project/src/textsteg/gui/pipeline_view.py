@@ -60,9 +60,10 @@ class PipelineView(QWidget):
         )
         head = self.steps_table.horizontalHeader()
         head.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
-        head.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
-        head.setSectionResizeMode(2, QHeaderView.ResizeMode.Interactive)
+        head.setSectionResizeMode(1, QHeaderView.ResizeMode.Interactive)
+        head.resizeSection(1, 240)
         head.resizeSection(2, head.sectionSizeHint(2))
+        head.setStretchLastSection(True)
         self.steps_table.itemSelectionChanged.connect(self._show_stage)
 
         self.detail_label = QLabel(

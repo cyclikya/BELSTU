@@ -7,7 +7,6 @@ name = "textsteg"
 version = "0.1.0"
 description = "Метод на основе совместного применения перемежения и помехоустойчивого кодирования в текстовой стеганографии"
 requires-python = ">=3.12"
-readme = "README.md"
 dependencies = [
     "numpy>=1.26",
 ]
@@ -23,7 +22,6 @@ research = [
     "matplotlib>=3.8",
 ]
 dev = [
-    "pytest>=8.0",
     "ruff>=0.6",
     "mypy>=1.11",
 ]
@@ -33,10 +31,6 @@ textsteg = "textsteg.gui.app:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 88
